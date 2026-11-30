@@ -8,46 +8,46 @@
 
 Clonaut is a desktop GUI (Qt: PySide6 or PyQt6) for [rclone](https://rclone.org),
 built on top of the `rclone rcd` REST API: the app starts its own local rclone
-daemon and drives it over HTTP with `requests`. rclone does all the real work —
-Clonaut is just the cockpit.
+daemon and drives it over HTTP with `requests`. rclone does the transfers; Clonaut starts it,
+sends it the jobs and shows their progress.
 
 The interface is available in **English** and **Italian**. It follows the
 system language (Italian when the system is in Italian, English otherwise);
 **File → Settings…** can pick one, and `CLONAUT_LANG=it|en` overrides both.
-More languages are welcome — see [Contributing](#contributing).
+More languages are welcome: see [Contributing](#contributing).
 
 **Features:**
 
-- **Remotes** — list with type and summary; create remotes through a dynamic
+- **Remotes**: list with type and summary; create remotes through a dynamic
   form generated from rclone's ~58 known providers (`config/providers`); delete;
   view configuration details.
-- **Transfers** — job queue with progress bars, speed, ETA, bytes transferred,
+- **Transfers**: job queue with progress bars, speed, ETA, bytes transferred,
   cancel, and a "files in progress" panel for the selected job (files being
   copied or compared, with copied/compared counters).
   **Copy / Move / Sync** between remotes, local paths, or a mix of both.
-- **Exclusions** — per-job rclone patterns (e.g. sync-client journals).
-- **Safety trash** — files that would be **deleted or overwritten** at the
+- **Exclusions**: per-job rclone patterns (e.g. sync-client journals).
+- **Safety trash**: files that would be **deleted or overwritten** at the
   destination are moved to a trash folder (keeping their path) instead of
   disappearing. Browse it from the GUI: the **🗑 Trash** button, or a
   right-click on the row, opens a viewer with the file list, «Open in file
   manager» and «Empty trash». The trash keeps the latest previous version of
   each file: empty it from time to time.
-- **Tray and settings** — tray icon (click to show/hide, quit, tooltip with
+- **Tray and settings**: tray icon (click to show/hide, quit, tooltip with
   active transfers). **File → Settings…**: close/minimize to
   tray, start minimized to tray, notifications when a transfer finishes,
   interface language (`~/.config/clonaut/settings.json`). Without a system tray (e.g. GNOME without
   an extension) the app works as a normal window.
-- **Update check** — once a day Clonaut asks GitHub for the latest release
+- **Update check**: once a day Clonaut asks GitHub for the latest release
   (one anonymous request, nothing else is sent) and shows a notice in the
   status bar with the release notes and how to update for your install
   (apt, AUR helper, AppImage/Gear Lever); it never replaces files by itself.
   The notice offers «Skip this version» and «Don't check again»; the check
   can also be turned off in **File → Settings…** or with
   `CLONAUT_UPDATE_CHECK=0`. **Help → Check for updates…** checks on request.
-- **Dry run** — an honest preview: it runs on a separate rclone process started
+- **Dry run**: it runs on a separate rclone process started
   with `--dry-run`, so it cannot write or delete anything. It shows how many
   files/bytes would be transferred and how many files would be deleted.
-- **Scheduled repeats ⏰** — transfers can repeat every N minutes/hours/days.
+- **Scheduled repeats ⏰**: transfers can repeat every N minutes/hours/days.
   Schedules survive restarts (`~/.config/clonaut/recurring.json`) and can be
   edited (double-click the row), paused, resumed or started immediately with
   the «⏰ Schedule» buttons above the queue or from the right-click menu. *Runs
@@ -65,12 +65,12 @@ Goal: keep `~/Nextcloud` (synced by the Nextcloud client) mirrored to
 `~/kDrive/Nextcloud` (synced by the kDrive client). Nextcloud stays the source
 of truth; kDrive is the mirror:
 
-1. **Dry run** — Transfers → ＋ New transfer → Sync, source `~/Nextcloud`,
+1. **Dry run**: Transfers → ＋ New transfer → Sync, source `~/Nextcloud`,
    destination `~/kDrive/Nextcloud`, exclude
    `.sync_*, .nextcloudsync.log, .lock, .resource, .sync`, trash
    `~/kDrive/Nextcloud-trash`, tick *Dry run* → check the result in the queue
    (row marked «Dry run»).
-2. **Schedule** — same settings without the dry run, ticking *Repeat
+2. **Schedule**: same settings without the dry run, ticking *Repeat
    automatically every 6 hours* → the ⏰ row takes care of everything;
    pause or remove it with the «⏰ Schedule» buttons or right-click.
 
@@ -78,8 +78,8 @@ The suggested patterns skip the Nextcloud client's internal journals
 (`.sync_*.db`, `.nextcloudsync.log`) and lock files that change constantly.
 With the trash enabled, deletions are reversible too; if the trash lives inside
 the folder synced by kDrive (as in the default), it is uploaded to kDrive as
-well — recoverable even if your disk dies. Remember: sync deletes at the
-destination whatever disappears from the source — with the trash it ends up
+well, so it can be recovered even if your disk dies. Remember: sync deletes at the
+destination whatever disappears from the source; with the trash it ends up
 there instead of nowhere.
 
 ## Installation (.deb)
@@ -99,13 +99,13 @@ sudo apt install ./build/clonaut_0.3.1_all.deb
 ```
 
 The package installs:
-- `/usr/share/clonaut/` — the application (Python sources, GPL-3)
-- `/usr/bin/clonaut` — command-line launcher
+- `/usr/share/clonaut/`: the application (Python sources, GPL-3)
+- `/usr/bin/clonaut`: command-line launcher
 - a «Clonaut» entry in the application menu (`io.github.gradia64.Clonaut.desktop`),
   icons, AppStream metadata for software centers and a man page (`man clonaut`)
 
 Declared dependencies: `python3`, `python3-requests`, `python3-pyqt6`, `rclone`
-(the app uses PySide6 if available, otherwise PyQt6 — the code supports both).
+(the app uses PySide6 if available, otherwise PyQt6; the code supports both).
 Uninstall with `sudo apt remove clonaut`. Rebuilding after changes:
 `./build-deb.sh` (metadata in `packaging/`; to set the Maintainer field:
 `MAINTAINER="Name <email>" ./build-deb.sh`).
@@ -137,7 +137,7 @@ chmod +x Clonaut-0.5.2-x86_64.AppImage
   Fedora 35 or newer), 2.39 on aarch64 (Debian 13, Ubuntu 24.04). FUSE is
   not needed (static runtime). The basic desktop libraries are taken from the
   system, as with every AppImage: X11 or Wayland, GL, fontconfig,
-  `libxkbcommon` and `libxkbcommon-x11`, D-Bus, GLib — any desktop has them.
+  `libxkbcommon` and `libxkbcommon-x11`, D-Bus, GLib. Any desktop has them.
 - **rclone:** the bundled copy (currently 1.76.0) is only a fallback. If
   `rclone` is installed on the system, or set in the settings, that one is
   used (see [Which rclone is used](#which-rclone-is-used)).
@@ -243,40 +243,40 @@ CLONAUT_RC_PASS=secret clonaut --url http://127.0.0.1:5572 --user user
 
 ## Usage
 
-- **Remotes tab** — «＋ Add…» opens a form built from the real fields of
+- **Remotes tab**: «＋ Add…» opens a form built from the real fields of
   the selected backend: required fields are marked `*`, defaults appear as
   placeholders, fixed choices such as `vendor` are drop-downs (editable when
   rclone accepts custom values), advanced options are behind a button. The
   **Type** menu includes common aliases rclone does not expose: searching
   **nextcloud** (or owncloud, gdrive, ssh…) leads to the right backend with the
   matching fields preselected. «Delete» only removes the configuration
-  entry — it **does not** touch your data. Double-click shows details (secrets
+  entry: it **does not** touch your data. Double-click shows details (secrets
   are masked by rclone as `XXX`).
-- **Nextcloud in two steps** — Type «nextcloud», then the URL
+- **Nextcloud in two steps**: Type «nextcloud», then the URL
   `https://yourserver/remote.php/dav/files/USERNAME`, user and password (an *app
   password* created in Nextcloud's settings is better): the vendor is already
   set to «Nextcloud».
-- **Transfers tab** — «＋ New transfer»: source and
+- **Transfers tab**: «＋ New transfer»: source and
   destination can be `remote-name:path` or local paths (even a single file);
   «Browse…» picks local folders, and existing remotes are suggested as
   you type. **Exclude** takes comma-separated rclone patterns (e.g.
   `.sync_*, .nextcloudsync.log, *.log`). Move and Sync ask for explicit
   confirmation because they delete files.
-- **Dry run** — runs the identical transfer (same filters, same trash) on a
-  dedicated `--dry-run` process: the result — "N files, X MiB, M to delete in
-  Ys" — appears in the queue marked «Dry run», without touching any file.
-- **Safety trash** — tick «Trash» in the dialog: `<destination>-trash` is
+- **Dry run**: runs the identical transfer (same filters, same trash) on a
+  dedicated `--dry-run` process: the result ("N files, X MiB, M to delete in
+  Ys") appears in the queue marked «Dry run», without touching any file.
+- **Safety trash**: tick «Trash» in the dialog: `<destination>-trash` is
   proposed (editable; it must **not** be inside the destination). Files deleted
   or overwritten by the transfer go there instead of being removed. Browse them
   with the **🗑 Trash** button (enabled on rows that have a trash: transfers,
   dry runs and ⏰ schedules) or via right-click.
-- **Tray** — close (or minimize) the window: only the tray icon remains and ⏰
+- **Tray**: close (or minimize) the window: only the tray icon remains and ⏰
   runs keep going; click the icon to bring the window back (click again to hide
   it). *Quit* (in the File menu or tray menu) really exits and stops the
   app's rclone daemon. Clonaut runs once per configuration: starting it again
   brings the open window to the front (also when the tray icon is not
   visible).
-- **Repeat automatically** — tick «Repeat automatically every N
+- **Repeat automatically**: tick «Repeat automatically every N
   minutes/hours/days»: a ⏰ row appears and restarts itself at every interval
   (never in parallel). Select it and use the «⏰ Schedule» buttons above the
   queue, or right-click: *Run now*, *Edit…*, *Pause* / *Resume*,
@@ -355,7 +355,7 @@ clonaut/
     └── settings_dialog.py  tray, notification, rclone-path and language settings
 ```
 
-## Curious technical details
+## Technical details
 
 - In rclone **every rc call creates a job**, including `job/status` and
   `core/stats`: using `job/list` as the queue source would flood it with the
@@ -372,9 +372,9 @@ clonaut/
   the trash through `_config: {BackupDir: ...}`; the rc parameters `_exclude`,
   `_filters-exclude`, `_filter.BackupDir` and `_dry_run` are ignored by rclone
   1.75 and 1.76 (each one verified; `_dry_run` is ignored in both synchronous
-  and `_async` calls — the sync really writes).
+  and `_async` calls: the sync really writes).
 - That is why dry runs use a second `rclone rcd`, started on first use with a
-  global `--dry-run` — a dry run cannot alter any file.
+  global `--dry-run`, so a dry run cannot alter any file.
 - ⏰ schedules live in `~/.config/clonaut/recurring.json` (test override: the
   `CLONAUT_CONFIG_HOME` environment variable) and are restarted by the GUI
   timer: the app must stay open (the tray is enough) for runs to happen.
@@ -397,7 +397,7 @@ both Qt bindings.
 
 Bug reports and pull requests are welcome on
 [GitHub](https://github.com/gradia64/Clonaut/issues). Translating the interface
-into a new language would be a great first contribution:
+into a new language is a good first contribution:
 
 1. add the language code and its name to `LANGUAGES` in `clonaut/i18n.py`;
 2. run `python3 scripts/update-po.py`: it creates `clonaut/locale/<code>.po`
@@ -411,5 +411,5 @@ and lists what is left to translate.
 
 ## License
 
-GPL-3 — see `/usr/share/common-licenses/GPL-3` on Debian or
+GPL-3: see `/usr/share/common-licenses/GPL-3` on Debian or
 <https://www.gnu.org/licenses/gpl-3.0.html>.

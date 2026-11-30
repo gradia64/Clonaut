@@ -8,7 +8,8 @@
 
 Interfaccia grafica desktop (Qt: PySide6 o PyQt6) per [rclone](https://rclone.org), costruita
 sopra la REST API di `rclone rcd`: l'app avvia da sola un demone rclone locale e lo
-pilota via HTTP con `requests`. Il backend è rclone stesso — la GUI è solo l'interfaccia.
+pilota via HTTP con `requests`. rclone fa i trasferimenti; Clonaut lo avvia,
+gli passa i job e ne mostra l'avanzamento.
 
 L'interfaccia è in **italiano** e in **inglese**: segue la lingua del sistema
 (italiano se il sistema è in italiano, altrimenti inglese); in
@@ -17,35 +18,35 @@ su entrambe.
 
 **Funzioni:**
 
-- **Remote** — elenco con tipo e riepilogo, creazione con form dinamico generato dai
+- **Remote**: elenco con tipo e riepilogo, creazione con form dinamico generato dai
   ~58 provider noti (`config/providers`), eliminazione, dettagli della config.
-- **Trasferimenti** — coda job con barre di avanzamento, velocità, ETA, byte
+- **Trasferimenti**: coda job con barre di avanzamento, velocità, ETA, byte
   trasferiti, annullamento, pannello «File in corso» del job selezionato (file
   in copia o in confronto, con i contatori di copiati e confrontati).
   Modalità **Copia / Sposta / Sincronizza**, tra remoti, locali o misti.
-- **Esclusioni** — pattern rclone per job (es. journal dei client di sync).
-- **Cestino di sicurezza** — i file che verrebbero **eliminati o sovrascritti**
+- **Esclusioni**: pattern rclone per job (es. journal dei client di sync).
+- **Cestino di sicurezza**: i file che verrebbero **eliminati o sovrascritti**
   in destinazione vengono spostati in una cartella cestino (con il loro
   percorso) invece di sparire. Si consulta dalla GUI: pulsante **🗑 Cestino**
   (o tasto destro sulla riga) apre il visualizzatore con la lista dei file,
   «Apri nel gestore file» e «Svuota cestino». Il cestino tiene l'ultima
   versione precedente di ciascun file: svuotalo tu di tanto in tanto.
-- **Tray e impostazioni** — icona nella tray (clic per mostrare/nascondere, esci, tooltip
+- **Tray e impostazioni**: icona nella tray (clic per mostrare/nascondere, esci, tooltip
   con i trasferimenti attivi). Menu **File → Impostazioni…**: chiudi/minimizza
   nella tray, avvio ridotto nella tray, notifiche a fine trasferimento e
   lingua dell'interfaccia (`~/.config/clonaut/settings.json`). Se l'ambiente non ha tray
   (es. GNOME senza estensione), l'app funziona come prima.
-- **Controllo aggiornamenti** — una volta al giorno Clonaut chiede a GitHub
+- **Controllo aggiornamenti**: una volta al giorno Clonaut chiede a GitHub
   l'ultima release (una richiesta anonima, non invia altro) e mostra un
   avviso nella barra di stato con le novità e come aggiornare secondo
   l'installazione (apt, helper AUR, AppImage/Gear Lever); non sostituisce mai
   i file da solo. L'avviso offre «Salta questa versione» e «Non controllare
   più»; il controllo si spegne anche in **File → Impostazioni…** o con
   `CLONAUT_UPDATE_CHECK=0`. **Aiuto → Controlla aggiornamenti…** controlla a richiesta.
-- **Prova a vuoto** — anteprima onesta: gira su un processo rclone avviato con
+- **Prova a vuoto**: gira su un processo rclone avviato con
   `--dry-run`, impossibile che scriva o elimini; mostra file/byte che
   sarebbero stati trasferiti e quanti file verrebbero eliminati.
-- **Ripetizione automatica ⏰** — i trasferimenti si possono ripetere ogni N
+- **Ripetizione automatica ⏰**: i trasferimenti si possono ripetere ogni N
   minuti/ore/giorni: la programmazione sopravvive alla chiusura dell'app
   (`~/.config/clonaut/recurring.json`), con modifica (doppio clic sulla
   riga), pausa/riattivazione e "avvia ora" dai pulsanti «⏰ Programmazione»
@@ -64,13 +65,13 @@ Obiettivo: rendere specchiati i contenuti di `~/Nextcloud`
 (sincronizzata dal client kDrive). La "verità" resta Nextcloud; kDrive ne è lo
 specchio:
 
-1. **Prova a vuoto** — Trasferimenti → ＋ Nuovo trasferimento → Sincronizza,
+1. **Prova a vuoto**: Trasferimenti → ＋ Nuovo trasferimento → Sincronizza,
    sorgente `~/Nextcloud`, destinazione
    `~/kDrive/Nextcloud`, Escludi:
    `.sync_*, .nextcloudsync.log, .lock, .resource, .sync`, cestino
    `~/kDrive/Nextcloud-cestino`, spunta *Prova a
    vuoto* → guarda l'esito in coda («Prova»).
-2. **Programmazione** — stessa configurazione senza la prova, con *Ripeti
+2. **Programmazione**: stessa configurazione senza la prova, con *Ripeti
    automaticamente ogni 6 ore* (o la frequenza che preferisci) → la riga ⏰
    si occupa di tutto; pausa o rimozione dai pulsanti «⏰ Programmazione» o
    col tasto destro.
@@ -79,8 +80,8 @@ I pattern suggeriti saltano i journal interni del client Nextcloud (`.sync_*.db`
 `.nextcloudsync.log`) e i file di blocco che cambiano di continuo. Con il
 cestino attivo anche le cancellazioni sono reversibili; se il cestino sta
 dentro la cartella sincronizzata da kDrive (come nel predefinito), viene
-caricato anche sul cloud kDrive — recuperabile anche se il disco si rompe.
-Attenzione: il sync elimina in destinazione ciò che sparisce dall'origine —
+caricato anche sul cloud kDrive, quindi si recupera anche se il disco si rompe.
+Attenzione: il sync elimina in destinazione ciò che sparisce dall'origine;
 con il cestino finisce lì invece che nel nulla.
 
 ## Installazione (.deb)
@@ -100,13 +101,13 @@ sudo apt install ./build/clonaut_0.3.1_all.deb
 ```
 
 Il pacchetto installa:
-- `/usr/share/clonaut/` — l'applicazione (sorgenti Python, GPL-3)
-- `/usr/bin/clonaut` — comando da terminale
+- `/usr/share/clonaut/`: l'applicazione (sorgenti Python, GPL-3)
+- `/usr/bin/clonaut`: comando da terminale
 - voce «Clonaut» nel menu delle applicazioni (`io.github.gradia64.Clonaut.desktop`),
   icone, metadati AppStream per i software center e pagina man (`man clonaut`)
 
 Dipendenze dichiarate: `python3`, `python3-requests`, `python3-pyqt6`, `rclone`
-(l'app usa PySide6 se presente sul sistema, altrimenti PyQt6 — il codice è
+(l'app usa PySide6 se presente sul sistema, altrimenti PyQt6; il codice è
 scritto per entrambi). Disinstallazione: `sudo apt remove clonaut`.
 Ricompilazione dopo modifiche: `./build-deb.sh` (metadati in `packaging/`;
 per personalizzare il campo Maintainer: `MAINTAINER="Nome <email>" ./build-deb.sh`).
@@ -138,7 +139,7 @@ chmod +x Clonaut-0.5.2-x86_64.AppImage
   Fedora 35 o più recenti), 2.39 su aarch64 (Debian 13, Ubuntu 24.04). FUSE
   non serve (runtime statico). Le librerie di base del desktop vengono dal
   sistema, come in ogni AppImage: X11 o Wayland, GL, fontconfig,
-  `libxkbcommon` e `libxkbcommon-x11`, D-Bus, GLib — ogni desktop le ha.
+  `libxkbcommon` e `libxkbcommon-x11`, D-Bus, GLib. Ogni desktop le ha.
 - **rclone:** la copia inclusa (ora la 1.76.0) è solo di riserva. Se `rclone`
   è installato nel sistema, o indicato nelle impostazioni, si usa quello (vedi
   [Quale rclone viene usato](#quale-rclone-viene-usato)).
@@ -242,7 +243,7 @@ CLONAUT_RC_PASS=segreta clonaut --url http://127.0.0.1:5572 --user utente
 
 ## Come si usa
 
-- **Tab Remote** — «＋ Aggiungi…» apre un form costruito sui campi reali del backend
+- **Tab Remote**: «＋ Aggiungi…» apre un form costruito sui campi reali del backend
   scelto (i campi obbligatori sono marcati con `*`, i predefiniti appaiono come
   segnaposto, le scelte a numero chiuso come `vendor` sono menu a tendina, le
   opzioni avanzate sono nascoste dietro un pulsante). Il menu **Tipo** include
@@ -250,33 +251,33 @@ CLONAUT_RC_PASS=segreta clonaut --url http://127.0.0.1:5572 --user utente
   ssh…) si arriva al backend giusto e i campi corrispondenti si preselezionano da
   soli. «Elimina» rimuove solo la voce di configurazione, **non** tocca i dati.
   Doppio clic = dettagli (i valori sensibili sono mascherati con `XXX` da rclone).
-- **Nextcloud in due passi** — Tipo «nextcloud», poi URL
+- **Nextcloud in due passi**: Tipo «nextcloud», poi URL
   `https://tuoserver/remote.php/dav/files/NOMEUTENTE`, utente e password (meglio
   una *password per app* creata dalle impostazioni di Nextcloud): il campo
   vendor è già impostato su «Nextcloud».
-- **Tab Trasferimenti** — «＋ Nuovo trasferimento»: sorgente e destinazione possono
+- **Tab Trasferimenti**: «＋ Nuovo trasferimento»: sorgente e destinazione possono
   essere `nome-remote:percorso` oppure percorsi locali (anche un singolo file);
   «Sfoglia…» sceglie cartelle locali. I remoti esistenti vengono suggeriti mentre
   digiti. Il campo **Escludi** accetta pattern rclone separati da virgola (es.
   `.sync_*, .nextcloudsync.log, *.log`). «Sposta» e «Sincronizza» chiedono
   conferma esplicita perché eliminano file.
-- **Prova a vuoto** — il checkbox esegue il trasferimento identico (stessi filtri
-  e stesso cestino) su un processo dedicato con `--dry-run`: l'esito — «N file,
-  X MiB, M da eliminare in Ys» — appare in coda marcato «Prova», senza che nessun file venga
+- **Prova a vuoto**: il checkbox esegue il trasferimento identico (stessi filtri
+  e stesso cestino) su un processo dedicato con `--dry-run`: l'esito («N file,
+  X MiB, M da eliminare in Ys») appare in coda marcato «Prova», senza che nessun file venga
   toccato.
-- **Cestino di sicurezza** — spunta «Cestino» nel dialog: viene proposta
+- **Cestino di sicurezza**: spunta «Cestino» nel dialog: viene proposta
   `<destinazione>-cestino` (modificabile; **non** dentro la destinazione).
   Con la spunta attiva, i file eliminati o sovrascritti dal sync finiscono
   lì invece di essere cancellati. Li vedi col pulsante **🗑 Cestino** della
   coda (attivo sulle righe che hanno un cestino: trasferimenti, prove e
   programmati ⏰) o col tasto destro sulla riga.
-- **Tray** — chiudi (o minimizza) la finestra: resta solo l'icona nella tray e
+- **Tray**: chiudi (o minimizza) la finestra: resta solo l'icona nella tray e
   i giri ⏰ continuano; un clic sull'icona la riporta in primo piano (un
   altro clic la nasconde). *Esci* (menu File
   o menu della tray) chiude davvero l'app e ferma il suo rclone rcd. Clonaut
   gira una volta sola per configurazione: avviarlo di nuovo porta in primo
   piano la finestra aperta (anche se l'icona della tray non si vede).
-- **Ripeti automaticamente** — spunta «Ripeti ogni N ore/minuti/giorni»: nasce una
+- **Ripeti automaticamente**: spunta «Ripeti ogni N ore/minuti/giorni»: nasce una
   riga ⏰ in coda che si rilancia da sola a ogni intervallo (mai in parallelo).
   Selezionala e usa i pulsanti «⏰ Programmazione» sopra la coda, oppure il
   tasto destro sulla riga: *Avvia ora*, *Modifica…*, *Metti in
@@ -354,7 +355,7 @@ clonaut/
     └── settings_dialog.py  impostazioni tray, notifiche, percorso di rclone e lingua
 ```
 
-## Dettagli tecnici curiosi
+## Dettagli tecnici
 
 - In rclone **ogni chiamata rc crea un job**, compresi `job/status` e `core/stats`:
   usare `job/list` come fonte della coda farebbe esplodere l'elenco con le chiamate
