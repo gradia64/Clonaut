@@ -44,7 +44,9 @@ set -eu
 q() { "$@" >/tmp/install.log 2>&1 || { tail -20 /tmp/install.log; exit 1; }; }
 if command -v apt-get >/dev/null; then
     export DEBIAN_FRONTEND=noninteractive
-    q apt-get update
+    # un mirror che non risponde: apt-get update uscirebbe a zero con indici vuoti,
+    # e l'errore comparirebbe dopo come «Unable to locate package»
+    q apt-get -o Acquire::Retries=5 update --error-on=any
     q apt-get install -y --no-install-recommends xvfb libgl1 libegl1 libfontconfig1 \
         libxkbcommon0 libxkbcommon-x11-0 libxcb-render0 libxcb-shape0 libdbus-1-3 libx11-xcb1 libglib2.0-0 procps fonts-dejavu-core
 elif command -v dnf >/dev/null; then
