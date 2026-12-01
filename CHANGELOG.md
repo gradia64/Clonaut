@@ -5,6 +5,22 @@ All notable changes to Clonaut are listed here. Versions follow
 
 ## [Unreleased]
 
+### Added
+- **Appearance setting**: *Settings → Appearance* offers System, Light and
+  Dark. *System* (the default) follows the desktop's colour scheme, also
+  when it changes while Clonaut is open (Qt 6.5 or newer); the choice
+  applies at once, without a restart. Status colours in the queue and the
+  status bar have a dark variant too.
+
+### Fixed
+- Checkboxes, spin box arrows and drop-down arrows are drawn by Clonaut, so
+  they stay visible with the app's stylesheet: the spin box arrows were
+  missing, and the default checkbox border is nearly invisible on a dark
+  background.
+- With a dark desktop palette, menus and dialogs not covered by the
+  stylesheet no longer mix dark system colours with Clonaut's light ones:
+  each theme sets the whole Qt palette.
+
 ## [0.5.2] — 2026-11-26
 
 ### Added

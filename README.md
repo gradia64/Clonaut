@@ -35,6 +35,8 @@ More languages are welcome: see [Contributing](#contributing).
 - **Tray and settings**: tray icon (click to show/hide, quit, tooltip with
   active transfers). **File → Settings…**: close/minimize to
   tray, start minimized to tray, notifications when a transfer finishes,
+  appearance (System, Light or Dark: *System* follows the desktop, also when
+  it switches while Clonaut is open; the change applies at once) and
   interface language (`~/.config/clonaut/settings.json`). Without a system tray (e.g. GNOME without
   an extension) the app works as a normal window.
 - **Update check**: once a day Clonaut asks GitHub for the latest release
@@ -344,7 +346,8 @@ clonaut/
 ├── qtcompat.py             Qt imports: PySide6 or PyQt6 (`CLONAUT_QT`)
 ├── i18n.py                 interface language: `tr()`, gettext catalogs read as .po
 ├── locale/en.po            English translation (the source texts are Italian)
-├── util.py                 formatting (size/ETA), global stylesheet, icon
+├── theme.py                light and dark themes (palette + stylesheet), System mode
+├── util.py                 formatting (size/ETA), icon
 └── ui/
     ├── main_window.py      window, tabs, tray, File → Settings menu, status bar
     ├── remotes_tab.py      remote list + details

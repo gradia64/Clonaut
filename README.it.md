@@ -33,7 +33,9 @@ su entrambe.
   versione precedente di ciascun file: svuotalo tu di tanto in tanto.
 - **Tray e impostazioni**: icona nella tray (clic per mostrare/nascondere, esci, tooltip
   con i trasferimenti attivi). Menu **File → Impostazioni…**: chiudi/minimizza
-  nella tray, avvio ridotto nella tray, notifiche a fine trasferimento e
+  nella tray, avvio ridotto nella tray, notifiche a fine trasferimento,
+  aspetto (Sistema, Chiaro o Scuro: *Sistema* segue il desktop, anche se
+  cambia mentre Clonaut è aperto; la scelta vale subito) e
   lingua dell'interfaccia (`~/.config/clonaut/settings.json`). Se l'ambiente non ha tray
   (es. GNOME senza estensione), l'app funziona come prima.
 - **Controllo aggiornamenti**: una volta al giorno Clonaut chiede a GitHub
@@ -344,7 +346,8 @@ clonaut/
 ├── qtcompat.py             import Qt: PySide6 o PyQt6 (`CLONAUT_QT`)
 ├── i18n.py                 lingua dell'interfaccia: `tr()`, cataloghi gettext letti come .po
 ├── locale/en.po            traduzione inglese (i testi originali sono in italiano)
-├── util.py                 formattazioni (size/ETA), QSS globale, icona
+├── theme.py                temi chiaro e scuro (palette + QSS), modalità Sistema
+├── util.py                 formattazioni (size/ETA), icona
 └── ui/
     ├── main_window.py      finestra, tab, tray, menu File→Impostazioni, status bar
     ├── remotes_tab.py      elenco remote + dettagli

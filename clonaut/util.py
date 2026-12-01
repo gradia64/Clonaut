@@ -103,62 +103,7 @@ def esc(text) -> str:
     return f"<qt>{body}</qt>"
 
 
-APP_QSS = """
-* { font-size: 13px; }
-QMainWindow, QDialog { background: #f4f5f7; }
-QTabWidget::pane {
-    border: 1px solid #d9dce1; border-radius: 4px; background: white; top: -1px;
-}
-QTabBar::tab {
-    padding: 7px 18px; margin-right: 2px; border: 1px solid #d9dce1;
-    border-bottom: none; border-top-left-radius: 4px; border-top-right-radius: 4px;
-    background: #e7e9ec; color: #4b5563;
-}
-QTabBar::tab:selected { background: white; color: #1f2937; font-weight: 600; }
-QPushButton {
-    padding: 6px 14px; background: #ffffff; border: 1px solid #c9ccd3; border-radius: 6px;
-}
-QPushButton:hover { background: #f0f3f8; border-color: #9aa3af; }
-QPushButton:pressed { background: #e3e8ef; }
-QPushButton:disabled { color: #9ca3af; background: #f3f4f6; border-color: #dde0e5; }
-QTreeWidget {
-    border: 1px solid #d9dce1; border-radius: 6px; background: white;
-    alternate-background-color: #f7f8fa;
-}
-QTreeWidget::item:selected { background: #dbe7fb; color: #1f2937; }
-QHeaderView::section {
-    background: #eef0f3; border: none; border-right: 1px solid #dde0e5;
-    padding: 5px 8px; font-weight: 600; color: #374151;
-}
-QProgressBar {
-    border: 1px solid #c9ccd3; border-radius: 6px; background: #e9ebef;
-    height: 16px; text-align: center; font-size: 10px; color: #374151;
-}
-QProgressBar::chunk {
-    border-radius: 5px;
-    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #4f8ef7, stop:1 #2f6fd8);
-}
-QLineEdit, QComboBox, QSpinBox {
-    padding: 5px 8px; border: 1px solid #c9ccd3; border-radius: 6px; background: white;
-}
-QLineEdit:focus, QComboBox:focus { border-color: #2f6fd8; }
-QLabel[role="hint"] { color: #6b7280; }
-QLabel[role="warn"] {
-    color: #92400e; background: #fef3c7; border: 1px solid #fcd34d;
-    border-radius: 6px; padding: 8px;
-}
-QGroupBox {
-    font-weight: 600; border: 1px solid #d9dce1; border-radius: 6px;
-    margin-top: 12px; background: white; padding-top: 6px;
-}
-QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 4px; }
-QSplitter::handle { background: #e5e7eb; }
-QScrollBar:vertical { background: transparent; width: 10px; margin: 2px; }
-QScrollBar::handle:vertical { background: #c3c8d0; border-radius: 4px; min-height: 30px; }
-QScrollBar::add-line, QScrollBar::sub-line { height: 0; }
-"""
-
-
+# il foglio di stile globale sta in theme.py (temi chiaro e scuro)
 def app_icon() -> QtGui.QIcon:
     """Icona semplice: quadrato arrotondato blu con due frecce (su/giù)."""
     pm = QtGui.QPixmap(64, 64)

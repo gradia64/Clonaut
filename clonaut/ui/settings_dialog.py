@@ -18,6 +18,13 @@ _KEYS = (
 )
 
 
+_THEMES = (
+    ("system", N_("Sistema")),
+    ("light", N_("Chiaro")),
+    ("dark", N_("Scuro")),
+)
+
+
 class SettingsDialog(QtWidgets.QDialog):
     """Caselle e campi legati alle chiavi di settings.json; il chiamante le salva."""
 
@@ -67,17 +74,23 @@ class SettingsDialog(QtWidgets.QDialog):
         # la nota sta fuori dal riquadro: dentro, Qt sbaglia l'altezza del testo a capo
         layout.addWidget(r_hint)
 
-        # -- lingua dell'interfaccia
-        lang_row = QtWidgets.QHBoxLayout()
-        lang_row.addWidget(QtWidgets.QLabel(tr("Lingua")))
+        # -- aspetto e lingua, in colonna
+        form = QtWidgets.QFormLayout()
+        self.cb_theme = QtWidgets.QComboBox()
+        for code, label in _THEMES:
+            self.cb_theme.addItem(tr(label), code)
+        self.cb_theme.setCurrentIndex(max(0, self.cb_theme.findData(
+            str(values.get("theme") or "system"))))
+        form.addRow(tr("Aspetto"), self.cb_theme)
+
         self.cb_lang = QtWidgets.QComboBox()
         self.cb_lang.addItem(tr("Automatica (lingua del sistema)"), "")
         for code, name in LANGUAGES.items():
             self.cb_lang.addItem(name, code)
         self.cb_lang.setCurrentIndex(max(0, self.cb_lang.findData(
             str(values.get("language") or ""))))
-        lang_row.addWidget(self.cb_lang, 1)
-        layout.addLayout(lang_row)
+        form.addRow(tr("Lingua"), self.cb_lang)
+        layout.addLayout(form)
         l_hint = QtWidgets.QLabel(tr("La lingua cambia dal prossimo avvio."))
         l_hint.setProperty("role", "hint")
         layout.addWidget(l_hint)
@@ -111,4 +124,5 @@ class SettingsDialog(QtWidgets.QDialog):
         data: dict = {key: box.isChecked() for key, box in self._checks.items()}
         data["rclone_path"] = self.ed_rclone.text().strip()
         data["language"] = str(self.cb_lang.currentData() or "")
+        data["theme"] = str(self.cb_theme.currentData() or "system")
         return data

@@ -8,7 +8,7 @@ import platform
 
 from .. import __version__
 from .. import settings as app_settings
-from .. import updates
+from .. import theme, updates
 from ..appctx import AppContext
 from ..i18n import tr
 from ..qtcompat import BINDING, QtCore, QtGui, QtWidgets
@@ -62,6 +62,7 @@ class MainWindow(QtWidgets.QMainWindow):
         help_menu.addAction(act_about_qt)
 
         # -- status bar
+        self._rcd_ok = True
         self._status_lbl = QtWidgets.QLabel()
         self.statusBar().addWidget(self._status_lbl)
         self._set_status(ok=True)
@@ -79,6 +80,11 @@ class MainWindow(QtWidgets.QMainWindow):
         if updates.enabled_by_env():
             self._update_timer.start()
             QtCore.QTimer.singleShot(updates.FIRST_CHECK_MS, self._auto_check_updates)
+
+        # «Sistema»: il tema segue il desktop anche mentre l'app è aperta
+        scheme_changed = theme.scheme_signal(QtWidgets.QApplication.instance())
+        if scheme_changed is not None:
+            scheme_changed.connect(self._on_system_scheme_changed)
 
         # -- polling
         self.worker = PollWorker(ctx.api)
@@ -143,7 +149,10 @@ class MainWindow(QtWidgets.QMainWindow):
         dlg = SettingsDialog(self.settings, self, rclone_in_use=self.rclone_desc())
         if dlg.exec() == QtWidgets.QDialog.DialogCode.Accepted:
             # il dialogo non mostra tutto (es. la versione saltata): si unisce
+            old_theme = self.settings.get("theme", "system")
             self.settings = {**self.settings, **dlg.values()}
+            if self.settings.get("theme", "system") != old_theme:
+                self._apply_theme()   # subito, senza riavvio
             app_settings.save(self.settings)
 
     def rclone_desc(self) -> str:
@@ -188,6 +197,23 @@ class MainWindow(QtWidgets.QMainWindow):
 
     def _show_about(self) -> None:
         QtWidgets.QMessageBox.about(self, tr("Informazioni su Clonaut"), self.about_text())
+
+    # ------------------------------------------------------------------ tema
+
+    def _apply_theme(self) -> None:
+        """Applica il tema delle impostazioni e ridipinge i colori già usati."""
+        theme.apply(QtWidgets.QApplication.instance(),
+                    str(self.settings.get("theme") or "system"))
+        self._repaint_theme_colors()
+
+    def _on_system_scheme_changed(self, *_args) -> None:
+        """Il desktop è passato da chiaro a scuro (o viceversa)."""
+        if str(self.settings.get("theme") or "system") == "system":
+            self._apply_theme()
+
+    def _repaint_theme_colors(self) -> None:
+        self._set_status(ok=self._rcd_ok)
+        self.transfers_tab.refresh_colors()
 
     # ---------------------------------------------------------- aggiornamenti
 
@@ -298,10 +324,11 @@ class MainWindow(QtWidgets.QMainWindow):
             self.tray.showMessage("Clonaut", title, icon, 6000)
 
     def _set_status(self, ok: bool) -> None:
+        self._rcd_ok = ok
         if ok:
-            dot, extra = "#1a7f37", self.ctx.version
+            dot, extra = theme.hex_color("green"), self.ctx.version
         else:
-            dot, extra = "#c62828", tr("in attesa di rclone rcd…")
+            dot, extra = theme.hex_color("red"), tr("in attesa di rclone rcd…")
         self._status_lbl.setText(
             f'<span style="color:{dot}; font-weight:600">●</span> '
             + tr("rclone {version} · rcd su {url} · config: {config}").format(

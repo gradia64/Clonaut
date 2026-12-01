@@ -107,7 +107,8 @@ class RemoteDialog(QtWidgets.QDialog):
         self.scroll.setFrameShape(QtWidgets.QFrame.Shape.NoFrame)
         self._form_host = QtWidgets.QWidget()
         self._form_host.setObjectName("formHost")
-        self._form_host.setStyleSheet("#formHost { background: white; }")
+        # palette(base): lo sfondo segue il tema chiaro o scuro
+        self._form_host.setStyleSheet("#formHost { background: palette(base); }")
         self._form_layout = QtWidgets.QFormLayout(self._form_host)
         self._form_layout.setFieldGrowthPolicy(
             QtWidgets.QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)

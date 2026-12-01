@@ -54,15 +54,16 @@ def collect_garbage_in_main_thread(app: QtWidgets.QApplication,
     return timer
 
 
-def make_app() -> QtWidgets.QApplication:
+def make_app(theme_choice: str = "system") -> QtWidgets.QApplication:
     """Crea la QApplication con stile, foglio di stile e icona dell'app."""
     # argv[0] determina il WM_CLASS su X11: deve coincidere con StartupWMClass
     app = QtWidgets.QApplication(["clonaut"])
     app.setApplicationName("Clonaut")
     app.setDesktopFileName("io.github.gradia64.Clonaut")   # = nome del file .desktop
     app.setStyle("Fusion")
-    from clonaut.util import APP_QSS, app_icon
-    app.setStyleSheet(APP_QSS)
+    from clonaut import theme
+    from clonaut.util import app_icon
+    theme.apply(app, theme_choice)
     app.setWindowIcon(app_icon())
     i18n.install_qt_translator(app)
     collect_garbage_in_main_thread(app)
@@ -178,7 +179,7 @@ def main(argv: list[str] | None = None) -> int:
     except RuntimeError as exc:
         password_error = exc
 
-    app = make_app()
+    app = make_app(str(values.get("theme") or "system"))
 
     # una sola istanza: un secondo avvio porta in primo piano la prima
     lock = InstanceLock(app_settings.config_dir() / "clonaut.lock")

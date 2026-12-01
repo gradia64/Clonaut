@@ -13,6 +13,7 @@ from ..appctx import AppContext
 from ..i18n import N_, tr
 from ..qtcompat import QtCore, QtGui, QtWidgets, Signal
 from .. import settings as app_settings
+from .. import theme
 from ..util import esc, fmt_duration, fmt_eta, human_size, human_speed
 from ..worker import CallWorker, DryRunWorker
 from .transfer_dialog import TransferDialog
@@ -21,10 +22,6 @@ from .trash_dialog import TrashDialog
 _COLS = [N_("Job"), N_("Tipo"), N_("Sorgente"), N_("Destinazione"), N_("Stato"),
          N_("Progresso"), N_("Velocità"), N_("ETA"), N_("Trasferito")]
 
-_GREEN = QtGui.QColor("#1a7f37")
-_RED = QtGui.QColor("#c62828")
-_BLUE = QtGui.QColor("#1565c0")
-_GRAY = QtGui.QColor("#6b7280")
 
 _ROLE_JID = QtCore.Qt.ItemDataRole.UserRole          # jobid corrente della riga
 _ROLE_REC = QtCore.Qt.ItemDataRole.UserRole + 1      # def_id per le righe ⏰
@@ -310,7 +307,7 @@ class TransfersTab(QtWidgets.QWidget):
             item.setText(col, path)
             item.setToolTip(col, esc(path))
         item.setText(4, tr("🧪 Prova in corso…"))
-        item.setForeground(4, _BLUE)
+        item.setForeground(4, theme.color("blue"))
         item.setToolTip(4, tr("La prova è un trasferimento vero senza scritture: "
                            "può durare quanto il trasferimento stesso."))
         if backup_dir:
@@ -333,13 +330,13 @@ class TransfersTab(QtWidgets.QWidget):
         if ok:
             item.setText(4, tr("🧪 Prova completata — {summary}").format(summary=message)
                          if message else tr("🧪 Prova completata"))
-            item.setForeground(4, _GREEN)
+            item.setForeground(4, theme.color("green"))
             item.setToolTip(4, tr("Anteprima a vuoto: nessun file scritto o eliminato."))
             bar.setValue(1000)
             bar.setFormat("%p%")
         else:
             item.setText(4, tr("✕ Prova fallita"))
-            item.setForeground(4, _RED)
+            item.setForeground(4, theme.color("red"))
             item.setToolTip(4, esc(message))
             bar.setStyleSheet("QProgressBar::chunk { background: #d05a5a; }")
         # marcata come finita: «Rimuovi completati» può toglierla
@@ -454,18 +451,18 @@ class TransfersTab(QtWidgets.QWidget):
         error = status.get("error") or ""
 
         if finished and success:
-            state, color = tr("✓ Completato"), _GREEN
+            state, color = tr("✓ Completato"), theme.color("green")
         elif finished and "context canceled" in error:
-            state, color = tr("■ Annullato"), _GRAY
+            state, color = tr("■ Annullato"), theme.color("gray")
         elif finished:
-            state, color = tr("✕ Errore"), _RED
+            state, color = tr("✕ Errore"), theme.color("red")
         elif stats.get("totalBytes"):
-            state, color = tr("⇅ In corso"), _BLUE
+            state, color = tr("⇅ In corso"), theme.color("blue")
         elif stats.get("totalChecks"):
             # nulla da copiare (finora): rclone sta solo confrontando i file
-            state, color = tr("… Confronto file"), _BLUE
+            state, color = tr("… Confronto file"), theme.color("blue")
         else:
-            state, color = tr("… Preparazione"), _BLUE
+            state, color = tr("… Preparazione"), theme.color("blue")
 
         item.setText(4, state)
         item.setForeground(4, color)
@@ -645,7 +642,7 @@ class TransfersTab(QtWidgets.QWidget):
             return
         if d.get("starting"):
             item.setText(4, tr("… Avvio del giro"))
-            item.setForeground(4, _BLUE)
+            item.setForeground(4, theme.color("blue"))
             return   # l'esito della chiamata ridipinge la riga
         enabled = d.get("enabled", True)
         if not enabled:
@@ -666,7 +663,7 @@ class TransfersTab(QtWidgets.QWidget):
         item.setText(0, "⏰")
         item.setData(0, _ROLE_JID, None)
         item.setText(4, stato)
-        item.setForeground(4, _GRAY if not enabled else _BLUE)
+        item.setForeground(4, theme.color("gray") if not enabled else theme.color("blue"))
         self._rec_bars[def_id].setValue(0)
 
     def _on_rec_tick(self) -> None:
@@ -950,6 +947,16 @@ class TransfersTab(QtWidgets.QWidget):
 
     # ------------------------------------------------------------------ file
 
+    def refresh_colors(self) -> None:
+        """Dopo un cambio di tema: i colori di stato già usati passano al tema nuovo."""
+        remap = theme.remap_table()
+        for i in range(self.tree.topLevelItemCount()):
+            item = self.tree.topLevelItem(i)
+            name = item.foreground(4).color().name().lower()
+            if name in remap:
+                item.setForeground(4, QtGui.QColor(remap[name]))
+        self._update_files()
+
     def _update_files(self) -> None:
         """Pannello «File in corso»: i file che rclone sta copiando o confrontando.
 
@@ -993,7 +1000,7 @@ class TransfersTab(QtWidgets.QWidget):
             self.files.addTopLevelItem(row)
         for name in stats.get("checking") or []:
             row = QtWidgets.QTreeWidgetItem([str(name), tr("confronto…"), "", ""])
-            row.setForeground(1, _GRAY)
+            row.setForeground(1, theme.color("gray"))
             self.files.addTopLevelItem(row)
         self.lbl_files.setText(self._files_summary(payload, finished))
 

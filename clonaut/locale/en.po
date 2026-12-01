@@ -32,19 +32,19 @@ msgid ""
 "modalità «Copia»."
 msgstr "«Move» and «Sync» work on folders: for a single file use «Copy»."
 
-#: clonaut/app.py:74
+#: clonaut/app.py:75
 msgid "Interfaccia grafica per rclone (rcd REST API)"
 msgstr "Graphical interface for rclone (rcd REST API)"
 
-#: clonaut/app.py:75
+#: clonaut/app.py:76
 msgid "aggancia un rcd già avviato (es. http://127.0.0.1:5572)"
 msgstr "attach to an rcd that is already running (e.g. http://127.0.0.1:5572)"
 
-#: clonaut/app.py:76
+#: clonaut/app.py:77
 msgid "utente per l'API rc"
 msgstr "user for the rc API"
 
-#: clonaut/app.py:77
+#: clonaut/app.py:78
 msgid ""
 "password per l'API rc (visibile a ogni utente con `ps`: meglio la "
 "variabile CLONAUT_RC_PASS, oppure niente per digitarla)"
@@ -52,7 +52,7 @@ msgstr ""
 "password for the rc API (visible to every user via `ps`: prefer the "
 "CLONAUT_RC_PASS variable, or leave it out to type it)"
 
-#: clonaut/app.py:80
+#: clonaut/app.py:81
 msgid ""
 "permette --url in http:// verso un'altra macchina: utente e password "
 "viaggiano in chiaro (meglio https o un tunnel SSH)"
@@ -60,20 +60,20 @@ msgstr ""
 "allow an http:// --url to another machine: user and password travel in "
 "clear text (better https or an SSH tunnel)"
 
-#: clonaut/app.py:83
+#: clonaut/app.py:84
 msgid "file di configurazione rclone da usare"
 msgstr "rclone configuration file to use"
 
-#: clonaut/app.py:84
+#: clonaut/app.py:85
 msgid "porta per il rcd locale (default: casuale)"
 msgstr "port for the local rcd (default: random)"
 
-#: clonaut/app.py:102
+#: clonaut/app.py:103
 #, python-brace-format
 msgid "Indirizzo non valido per --url: {url} (serve http:// o https://)"
 msgstr "Invalid address for --url: {url} (http:// or https:// required)"
 
-#: clonaut/app.py:106
+#: clonaut/app.py:107
 #, python-brace-format
 msgid ""
 "--url {url} usa http:// verso un'altra macchina: utente e password "
@@ -86,7 +86,7 @@ msgstr ""
 "5572:127.0.0.1:5572 …) and --url http://127.0.0.1:5572; if the network is "
 "trusted, add --insecure-http."
 
-#: clonaut/app.py:124
+#: clonaut/app.py:125
 msgid ""
 "Attenzione: la password passata con --password è visibile a ogni utente "
 "con `ps`; usa la variabile CLONAUT_RC_PASS."
@@ -94,11 +94,11 @@ msgstr ""
 "Warning: a password given with --password is visible to every user via "
 "`ps`; use the CLONAUT_RC_PASS variable."
 
-#: clonaut/app.py:131
+#: clonaut/app.py:132
 msgid "Password per l'API rc:"
 msgstr "Password for the rc API:"
 
-#: clonaut/app.py:133
+#: clonaut/app.py:134
 msgid ""
 "Manca la password dell'API rc: indicala con la variabile d'ambiente "
 "CLONAUT_RC_PASS (quella sulla riga di comando è leggibile da ogni utente "
@@ -108,15 +108,15 @@ msgstr ""
 "environment variable (one on the command line is readable by every user "
 "via `ps`)."
 
-#: clonaut/app.py:144
+#: clonaut/app.py:145
 msgid "gestito dal rcd esterno"
 msgstr "managed by the external rcd"
 
-#: clonaut/app.py:152
+#: clonaut/app.py:153
 msgid "rclone non trovato. Fonti provate:"
 msgstr "rclone not found. Sources tried:"
 
-#: clonaut/app.py:153
+#: clonaut/app.py:154
 msgid ""
 "Installalo (es. `sudo apt install rclone`, `sudo pacman -S rclone` o da "
 "https://rclone.org), oppure indica il percorso con la variabile "
@@ -126,27 +126,27 @@ msgstr ""
 "from https://rclone.org), or set its path with the CLONAUT_RCLONE "
 "environment variable."
 
-#: clonaut/app.py:161
+#: clonaut/app.py:162
 msgid "Log recente:"
 msgstr "Recent log:"
 
-#: clonaut/app.py:161
+#: clonaut/app.py:162
 msgid "rclone rcd non si è avviato."
 msgstr "rclone rcd did not start."
 
-#: clonaut/app.py:164 clonaut/appctx.py:20
+#: clonaut/app.py:165 clonaut/appctx.py:20
 msgid "predefinito (~/.config/rclone/rclone.conf)"
 msgstr "default (~/.config/rclone/rclone.conf)"
 
-#: clonaut/app.py:187
+#: clonaut/app.py:188
 msgid "Clonaut è già aperto: ne porto in primo piano la finestra."
 msgstr "Clonaut is already open: bringing its window to the front."
 
-#: clonaut/app.py:190
+#: clonaut/app.py:191
 msgid "Clonaut è già aperto"
 msgstr "Clonaut is already open"
 
-#: clonaut/app.py:190
+#: clonaut/app.py:191
 #, python-brace-format
 msgid ""
 "Un'altra istanza di Clonaut usa la stessa configurazione ({path}). Due "
@@ -155,11 +155,11 @@ msgstr ""
 "Another Clonaut instance is using the same configuration ({path}). Two "
 "instances would overwrite each other's settings and schedules."
 
-#: clonaut/app.py:198
+#: clonaut/app.py:199
 msgid "Avvio di rclone rcd…"
 msgstr "Starting rclone rcd…"
 
-#: clonaut/app.py:212 clonaut/ui/transfer_dialog.py:312
+#: clonaut/app.py:213 clonaut/ui/transfer_dialog.py:312
 msgid "Avvio fallito"
 msgstr "Startup failed"
 
@@ -231,7 +231,7 @@ msgstr "&File"
 msgid "⚙ Impostazioni…"
 msgstr "⚙ Settings…"
 
-#: clonaut/ui/main_window.py:46 clonaut/ui/main_window.py:112
+#: clonaut/ui/main_window.py:46 clonaut/ui/main_window.py:118
 msgid "Esci"
 msgstr "Quit"
 
@@ -251,19 +251,19 @@ msgstr "About Qt…"
 msgid "Controlla aggiornamenti…"
 msgstr "Check for updates…"
 
-#: clonaut/ui/main_window.py:109
+#: clonaut/ui/main_window.py:115
 msgid "Mostra / Nascondi"
 msgstr "Show / Hide"
 
-#: clonaut/ui/main_window.py:169
+#: clonaut/ui/main_window.py:178
 msgid "Dati app"
 msgstr "App data"
 
-#: clonaut/ui/main_window.py:176
+#: clonaut/ui/main_window.py:185
 msgid "Il pilota grafico per rclone."
 msgstr "The graphical pilot for rclone."
 
-#: clonaut/ui/main_window.py:177
+#: clonaut/ui/main_window.py:186
 msgid ""
 "Interfaccia desktop per <a href='https://rclone.org'>rclone</a>: remote, "
 "trasferimenti con progressi, prove a vuoto, cestino di sicurezza e "
@@ -273,72 +273,72 @@ msgstr ""
 "transfers with progress, dry runs, safety trash and schedules. All the "
 "work on files is done by rclone."
 
-#: clonaut/ui/main_window.py:182
+#: clonaut/ui/main_window.py:191
 msgid "Licenza"
 msgstr "License"
 
-#: clonaut/ui/main_window.py:187
+#: clonaut/ui/main_window.py:196
 msgid "segnala un problema"
 msgstr "report a problem"
 
-#: clonaut/ui/main_window.py:190
+#: clonaut/ui/main_window.py:199
 msgid "Informazioni su Clonaut"
 msgstr "About Clonaut"
 
-#: clonaut/ui/main_window.py:222
+#: clonaut/ui/main_window.py:248
 #, python-brace-format
 msgid "Clonaut {version} è la versione più recente."
 msgstr "Clonaut {version} is the latest version."
 
-#: clonaut/ui/main_window.py:228 clonaut/ui/main_window.py:233 clonaut/ui/main_window.py:221
+#: clonaut/ui/main_window.py:254 clonaut/ui/main_window.py:259 clonaut/ui/main_window.py:247
 msgid "Aggiornamenti"
 msgstr "Updates"
 
-#: clonaut/ui/main_window.py:234
+#: clonaut/ui/main_window.py:260
 msgid "Controllo non riuscito."
 msgstr "The check failed."
 
-#: clonaut/ui/main_window.py:238
+#: clonaut/ui/main_window.py:264
 #, python-brace-format
 msgid "È disponibile Clonaut {new} (ora usi la {current})."
 msgstr "Clonaut {new} is available (you are using {current})."
 
-#: clonaut/ui/main_window.py:241
+#: clonaut/ui/main_window.py:267
 msgid "Novità della versione"
 msgstr "What's new"
 
-#: clonaut/ui/main_window.py:249
+#: clonaut/ui/main_window.py:275
 #, python-brace-format
 msgid "Clonaut {version} disponibile"
 msgstr "Clonaut {version} available"
 
-#: clonaut/ui/main_window.py:250
+#: clonaut/ui/main_window.py:276
 msgid "Salta questa versione"
 msgstr "Skip this version"
 
-#: clonaut/ui/main_window.py:251
+#: clonaut/ui/main_window.py:277
 msgid "Non controllare più"
 msgstr "Don't check again"
 
-#: clonaut/ui/main_window.py:256
+#: clonaut/ui/main_window.py:282
 #, python-brace-format
 msgid "È disponibile Clonaut {version}."
 msgstr "Clonaut {version} is available."
 
-#: clonaut/ui/main_window.py:291
+#: clonaut/ui/main_window.py:317
 #, python-brace-format
 msgid "{n} trasferimenti attivi"
 msgstr "{n} active transfers"
 
-#: clonaut/ui/main_window.py:292
+#: clonaut/ui/main_window.py:318
 msgid "nessun trasferimento attivo"
 msgstr "no active transfers"
 
-#: clonaut/ui/main_window.py:304
+#: clonaut/ui/main_window.py:331
 msgid "in attesa di rclone rcd…"
 msgstr "waiting for rclone rcd…"
 
-#: clonaut/ui/main_window.py:307
+#: clonaut/ui/main_window.py:334
 #, python-brace-format
 msgid "rclone {version} · rcd su {url} · config: {config}"
 msgstr "rclone {version} · rcd at {url} · config: {config}"
@@ -359,7 +359,7 @@ msgstr "Name"
 msgid "es. gdrive-personale (senza «:»)"
 msgstr "e.g. gdrive-personal (no «:»)"
 
-#: clonaut/ui/remote_dialog.py:73 clonaut/ui/remotes_tab.py:94 clonaut/ui/transfers_tab.py:21
+#: clonaut/ui/remote_dialog.py:73 clonaut/ui/remotes_tab.py:94 clonaut/ui/transfers_tab.py:22
 msgid "Tipo"
 msgstr "Type"
 
@@ -368,19 +368,19 @@ msgstr "Type"
 msgid "{alias} — alias di {provider}"
 msgstr "{alias} — alias of {provider}"
 
-#: clonaut/ui/remote_dialog.py:118 clonaut/ui/remote_dialog.py:291
+#: clonaut/ui/remote_dialog.py:119 clonaut/ui/remote_dialog.py:292
 msgid "Mostra opzioni avanzate"
 msgstr "Show advanced options"
 
-#: clonaut/ui/remote_dialog.py:127
+#: clonaut/ui/remote_dialog.py:128
 msgid "Crea remote"
 msgstr "Create remote"
 
-#: clonaut/ui/remote_dialog.py:128 clonaut/ui/settings_dialog.py:89 clonaut/ui/transfer_dialog.py:157
+#: clonaut/ui/remote_dialog.py:129 clonaut/ui/settings_dialog.py:102 clonaut/ui/transfer_dialog.py:157
 msgid "Annulla"
 msgstr "Cancel"
 
-#: clonaut/ui/remote_dialog.py:217
+#: clonaut/ui/remote_dialog.py:218
 msgid ""
 "Backend con login OAuth (Google Drive, Dropbox, OneDrive…): la prima volta "
 "serve l'autorizzazione del browser. Crea il remote e poi esegui nel "
@@ -392,24 +392,24 @@ msgstr ""
 "rclone authorize \"type\"   in a terminal and paste the JSON token into "
 "the «token» field."
 
-#: clonaut/ui/remote_dialog.py:254
+#: clonaut/ui/remote_dialog.py:255
 msgid "(predefinito)"
 msgstr "(default)"
 
-#: clonaut/ui/remote_dialog.py:279
+#: clonaut/ui/remote_dialog.py:280
 #, python-brace-format
 msgid "predefinito: {value}"
 msgstr "default: {value}"
 
-#: clonaut/ui/remote_dialog.py:290
+#: clonaut/ui/remote_dialog.py:291
 msgid "Nascondi opzioni avanzate"
 msgstr "Hide advanced options"
 
-#: clonaut/ui/remote_dialog.py:319
+#: clonaut/ui/remote_dialog.py:320
 msgid "Nome non valido"
 msgstr "Invalid name"
 
-#: clonaut/ui/remote_dialog.py:320
+#: clonaut/ui/remote_dialog.py:321
 msgid ""
 "Il nome può contenere lettere, numeri, punto, trattino e trattino basso, e "
 "non può contenere «:»."
@@ -417,45 +417,45 @@ msgstr ""
 "The name may contain letters, digits, dot, dash and underscore, and cannot "
 "contain «:»."
 
-#: clonaut/ui/remote_dialog.py:325
+#: clonaut/ui/remote_dialog.py:326
 msgid "Remote esistente"
 msgstr "Remote already exists"
 
-#: clonaut/ui/remote_dialog.py:326
+#: clonaut/ui/remote_dialog.py:327
 #, python-brace-format
 msgid "Il remote «{name}» esiste già: sovrascriverlo?"
 msgstr "The remote «{name}» already exists: overwrite it?"
 
-#: clonaut/ui/remote_dialog.py:335
+#: clonaut/ui/remote_dialog.py:336
 msgid "Tipo sconosciuto"
 msgstr "Unknown type"
 
-#: clonaut/ui/remote_dialog.py:336
+#: clonaut/ui/remote_dialog.py:337
 #, python-brace-format
 msgid "«{type}» non è un tipo di remote di rclone: scegline uno dall'elenco."
 msgstr "«{type}» is not an rclone remote type: pick one from the list."
 
-#: clonaut/ui/remote_dialog.py:339
+#: clonaut/ui/remote_dialog.py:340
 msgid "Tipo mancante"
 msgstr "Type missing"
 
-#: clonaut/ui/remote_dialog.py:340
+#: clonaut/ui/remote_dialog.py:341
 msgid "Scegli il tipo di remote."
 msgstr "Choose the type of remote."
 
-#: clonaut/ui/remote_dialog.py:356
+#: clonaut/ui/remote_dialog.py:357
 msgid "Campi obbligatori vuoti"
 msgstr "Required fields are empty"
 
-#: clonaut/ui/remote_dialog.py:357
+#: clonaut/ui/remote_dialog.py:358
 msgid "Questi campi sono marcati obbligatori ma sono vuoti:"
 msgstr "These fields are marked as required but are empty:"
 
-#: clonaut/ui/remote_dialog.py:359
+#: clonaut/ui/remote_dialog.py:360
 msgid "Creare comunque il remote?"
 msgstr "Create the remote anyway?"
 
-#: clonaut/ui/remote_dialog.py:368
+#: clonaut/ui/remote_dialog.py:369
 msgid "Creazione fallita"
 msgstr "Creation failed"
 
@@ -566,11 +566,23 @@ msgid ""
 msgstr ""
 "Tell me when a new version of Clonaut is out (one request to GitHub a day)"
 
-#: clonaut/ui/settings_dialog.py:26
+#: clonaut/ui/settings_dialog.py:22
+msgid "Sistema"
+msgstr "System"
+
+#: clonaut/ui/settings_dialog.py:23
+msgid "Chiaro"
+msgstr "Light"
+
+#: clonaut/ui/settings_dialog.py:24
+msgid "Scuro"
+msgstr "Dark"
+
+#: clonaut/ui/settings_dialog.py:33
 msgid "Impostazioni"
 msgstr "Settings"
 
-#: clonaut/ui/settings_dialog.py:39
+#: clonaut/ui/settings_dialog.py:46
 msgid ""
 "La tray richiede il supporto dell'ambiente desktop (su GNOME serve "
 "un'estensione tipo AppIndicator). «All'avvio nella tray» vale dalla "
@@ -580,24 +592,24 @@ msgstr ""
 "such as AppIndicator is required). «Start minimized to tray» applies from "
 "the next launch."
 
-#: clonaut/ui/settings_dialog.py:47
+#: clonaut/ui/settings_dialog.py:54
 msgid "Programma rclone"
 msgstr "rclone program"
 
-#: clonaut/ui/settings_dialog.py:51
+#: clonaut/ui/settings_dialog.py:58
 msgid "automatico: rclone nel PATH"
 msgstr "automatic: rclone in PATH"
 
-#: clonaut/ui/settings_dialog.py:52 clonaut/ui/transfer_dialog.py:70 clonaut/ui/transfer_dialog.py:78 clonaut/ui/transfer_dialog.py:124
+#: clonaut/ui/settings_dialog.py:59 clonaut/ui/transfer_dialog.py:70 clonaut/ui/transfer_dialog.py:78 clonaut/ui/transfer_dialog.py:124
 msgid "Sfoglia…"
 msgstr "Browse…"
 
-#: clonaut/ui/settings_dialog.py:57
+#: clonaut/ui/settings_dialog.py:64
 #, python-brace-format
 msgid "In uso ora: {path}."
 msgstr "In use now: {path}."
 
-#: clonaut/ui/settings_dialog.py:59
+#: clonaut/ui/settings_dialog.py:66
 msgid ""
 "Lascia vuoto per usare rclone del sistema. La modifica vale dal prossimo "
 "avvio; la variabile d'ambiente CLONAUT_RCLONE, se impostata, ha la "
@@ -606,31 +618,35 @@ msgstr ""
 "Leave empty to use the system rclone. The change applies from the next "
 "launch; the CLONAUT_RCLONE environment variable, if set, takes precedence."
 
-#: clonaut/ui/settings_dialog.py:72
-msgid "Lingua"
-msgstr "Language"
+#: clonaut/ui/settings_dialog.py:84
+msgid "Aspetto"
+msgstr "Appearance"
 
-#: clonaut/ui/settings_dialog.py:74
+#: clonaut/ui/settings_dialog.py:87
 msgid "Automatica (lingua del sistema)"
 msgstr "Automatic (system language)"
 
-#: clonaut/ui/settings_dialog.py:81
+#: clonaut/ui/settings_dialog.py:92
+msgid "Lingua"
+msgstr "Language"
+
+#: clonaut/ui/settings_dialog.py:94
 msgid "La lingua cambia dal prossimo avvio."
 msgstr "The language changes at the next launch."
 
-#: clonaut/ui/settings_dialog.py:88 clonaut/ui/transfer_dialog.py:185
+#: clonaut/ui/settings_dialog.py:101 clonaut/ui/transfer_dialog.py:185
 msgid "Salva"
 msgstr "Save"
 
-#: clonaut/ui/settings_dialog.py:96
+#: clonaut/ui/settings_dialog.py:109
 msgid "Scegli l'eseguibile rclone"
 msgstr "Choose the rclone executable"
 
-#: clonaut/ui/settings_dialog.py:104
+#: clonaut/ui/settings_dialog.py:117
 msgid "rclone non valido"
 msgstr "Invalid rclone"
 
-#: clonaut/ui/settings_dialog.py:105
+#: clonaut/ui/settings_dialog.py:118
 #, python-brace-format
 msgid ""
 "«{path}» non esiste o non è un file eseguibile.\n"
@@ -678,7 +694,7 @@ msgid ""
 msgstr ""
 "Sync — makes the destination identical to the source (deletes extras!)"
 
-#: clonaut/ui/transfer_dialog.py:65 clonaut/ui/transfers_tab.py:21
+#: clonaut/ui/transfer_dialog.py:65 clonaut/ui/transfers_tab.py:22
 msgid "Sorgente"
 msgstr "Source"
 
@@ -686,7 +702,7 @@ msgstr "Source"
 msgid "es. gdrive:Documenti  oppure  /home/utente/cartella"
 msgstr "e.g. gdrive:Documents  or  /home/user/folder"
 
-#: clonaut/ui/transfer_dialog.py:74 clonaut/ui/transfers_tab.py:21
+#: clonaut/ui/transfer_dialog.py:74 clonaut/ui/transfers_tab.py:22
 msgid "Destinazione"
 msgstr "Destination"
 
@@ -882,123 +898,123 @@ msgstr "Transfer started"
 msgid "Job #{job} avviato: guarda la coda per i progressi."
 msgstr "Job #{job} started: see the queue for progress."
 
-#: clonaut/ui/transfers_tab.py:21
+#: clonaut/ui/transfers_tab.py:22
 msgid "Job"
 msgstr "Job"
 
-#: clonaut/ui/transfers_tab.py:21
+#: clonaut/ui/transfers_tab.py:22
 msgid "Stato"
 msgstr "Status"
 
-#: clonaut/ui/transfers_tab.py:22
+#: clonaut/ui/transfers_tab.py:23
 msgid "Progresso"
 msgstr "Progress"
 
-#: clonaut/ui/transfers_tab.py:22 clonaut/ui/transfers_tab.py:225
+#: clonaut/ui/transfers_tab.py:23 clonaut/ui/transfers_tab.py:222
 msgid "Velocità"
 msgstr "Speed"
 
-#: clonaut/ui/transfers_tab.py:22
+#: clonaut/ui/transfers_tab.py:23
 msgid "ETA"
 msgstr "ETA"
 
-#: clonaut/ui/transfers_tab.py:22
+#: clonaut/ui/transfers_tab.py:23
 msgid "Trasferito"
 msgstr "Transferred"
 
-#: clonaut/ui/transfers_tab.py:38
+#: clonaut/ui/transfers_tab.py:35
 msgid "Copia"
 msgstr "Copy"
 
-#: clonaut/ui/transfers_tab.py:38
+#: clonaut/ui/transfers_tab.py:35
 msgid "Sposta"
 msgstr "Move"
 
-#: clonaut/ui/transfers_tab.py:38
+#: clonaut/ui/transfers_tab.py:35
 msgid "Sincronizza"
 msgstr "Sync"
 
-#: clonaut/ui/transfers_tab.py:136
+#: clonaut/ui/transfers_tab.py:133
 msgid "＋ Nuovo trasferimento"
 msgstr "＋ New transfer"
 
-#: clonaut/ui/transfers_tab.py:138
+#: clonaut/ui/transfers_tab.py:135
 msgid "⏹ Annulla"
 msgstr "⏹ Cancel"
 
-#: clonaut/ui/transfers_tab.py:141
+#: clonaut/ui/transfers_tab.py:138
 msgid "🧹 Rimuovi completati"
 msgstr "🧹 Remove finished"
 
-#: clonaut/ui/transfers_tab.py:143
+#: clonaut/ui/transfers_tab.py:140
 msgid "🗑 Cestino"
 msgstr "🗑 Trash"
 
-#: clonaut/ui/transfers_tab.py:146
+#: clonaut/ui/transfers_tab.py:143
 msgid ""
 "Apre il cestino di sicurezza del trasferimento selezionato (richiede il "
 "campo «Cestino»)"
 msgstr ""
 "Opens the safety trash of the selected transfer (needs the «Trash» field)"
 
-#: clonaut/ui/transfers_tab.py:163
+#: clonaut/ui/transfers_tab.py:160
 msgid "⏰ Programmazione:"
 msgstr "⏰ Schedule:"
 
-#: clonaut/ui/transfers_tab.py:164 clonaut/ui/transfers_tab.py:830
+#: clonaut/ui/transfers_tab.py:161 clonaut/ui/transfers_tab.py:827
 msgid "▶ Avvia ora"
 msgstr "▶ Run now"
 
-#: clonaut/ui/transfers_tab.py:165
+#: clonaut/ui/transfers_tab.py:162
 msgid ""
 "Avvia subito un giro della programmazione selezionata, anche se è in pausa"
 msgstr "Run the selected schedule right away, even if it is paused"
 
-#: clonaut/ui/transfers_tab.py:168 clonaut/ui/transfers_tab.py:831
+#: clonaut/ui/transfers_tab.py:165 clonaut/ui/transfers_tab.py:828
 msgid "✏ Modifica…"
 msgstr "✏ Edit…"
 
-#: clonaut/ui/transfers_tab.py:169
+#: clonaut/ui/transfers_tab.py:166
 msgid "Modifica la programmazione selezionata"
 msgstr "Edit the selected schedule"
 
-#: clonaut/ui/transfers_tab.py:171 clonaut/ui/transfers_tab.py:884 clonaut/ui/transfers_tab.py:832
+#: clonaut/ui/transfers_tab.py:168 clonaut/ui/transfers_tab.py:881 clonaut/ui/transfers_tab.py:829
 msgid "⏸ Metti in pausa"
 msgstr "⏸ Pause"
 
-#: clonaut/ui/transfers_tab.py:172
+#: clonaut/ui/transfers_tab.py:169
 msgid ""
 "Sospende o riattiva i giri automatici della programmazione selezionata"
 msgstr "Pause or resume the automatic runs of the selected schedule"
 
-#: clonaut/ui/transfers_tab.py:175 clonaut/ui/transfers_tab.py:835
+#: clonaut/ui/transfers_tab.py:172 clonaut/ui/transfers_tab.py:832
 msgid "✕ Rimuovi programmazione"
 msgstr "✕ Remove schedule"
 
-#: clonaut/ui/transfers_tab.py:176
+#: clonaut/ui/transfers_tab.py:173
 msgid ""
 "Rimuove la programmazione selezionata; i file già copiati restano dove "
 "sono"
 msgstr ""
 "Remove the selected schedule; files already copied stay where they are"
 
-#: clonaut/ui/transfers_tab.py:217
+#: clonaut/ui/transfers_tab.py:214
 msgid "File in corso (job selezionato)"
 msgstr "Files in progress (selected job)"
 
-#: clonaut/ui/transfers_tab.py:225 clonaut/ui/trash_dialog.py:54
+#: clonaut/ui/transfers_tab.py:222 clonaut/ui/trash_dialog.py:54
 msgid "File"
 msgstr "File"
 
-#: clonaut/ui/transfers_tab.py:225
+#: clonaut/ui/transfers_tab.py:222
 msgid "Completato"
 msgstr "Done"
 
-#: clonaut/ui/transfers_tab.py:225 clonaut/ui/trash_dialog.py:54
+#: clonaut/ui/transfers_tab.py:222 clonaut/ui/trash_dialog.py:54
 msgid "Dimensione"
 msgstr "Size"
 
-#: clonaut/ui/transfers_tab.py:238
+#: clonaut/ui/transfers_tab.py:235
 msgid ""
 "I percorsi remoti si scrivono «nome:cartella»; quelli locali come percorso "
 "del filesystem (anche un singolo file). I programmati ⏰ si gestiscono coi "
@@ -1009,16 +1025,16 @@ msgstr ""
 "single file too). ⏰ schedules are managed with the buttons above or with "
 "right-click: run now, edit, pause, remove (double-click to edit them)."
 
-#: clonaut/ui/transfers_tab.py:308
+#: clonaut/ui/transfers_tab.py:305
 #, python-brace-format
 msgid "Prova · {mode}"
 msgstr "Dry run · {mode}"
 
-#: clonaut/ui/transfers_tab.py:312
+#: clonaut/ui/transfers_tab.py:309
 msgid "🧪 Prova in corso…"
 msgstr "🧪 Dry run in progress…"
 
-#: clonaut/ui/transfers_tab.py:314
+#: clonaut/ui/transfers_tab.py:311
 msgid ""
 "La prova è un trasferimento vero senza scritture: può durare quanto il "
 "trasferimento stesso."
@@ -1026,87 +1042,87 @@ msgstr ""
 "A dry run is a real transfer without writes: it can take as long as the "
 "transfer itself."
 
-#: clonaut/ui/transfers_tab.py:320
+#: clonaut/ui/transfers_tab.py:317
 msgid "anteprima"
 msgstr "preview"
 
-#: clonaut/ui/transfers_tab.py:334
+#: clonaut/ui/transfers_tab.py:331
 #, python-brace-format
 msgid "🧪 Prova completata — {summary}"
 msgstr "🧪 Dry run done — {summary}"
 
-#: clonaut/ui/transfers_tab.py:335
+#: clonaut/ui/transfers_tab.py:332
 msgid "🧪 Prova completata"
 msgstr "🧪 Dry run done"
 
-#: clonaut/ui/transfers_tab.py:337
+#: clonaut/ui/transfers_tab.py:334
 msgid "Anteprima a vuoto: nessun file scritto o eliminato."
 msgstr "Dry-run preview: no file written or deleted."
 
-#: clonaut/ui/transfers_tab.py:341
+#: clonaut/ui/transfers_tab.py:338
 msgid "✕ Prova fallita"
 msgstr "✕ Dry run failed"
 
-#: clonaut/ui/transfers_tab.py:378
+#: clonaut/ui/transfers_tab.py:375
 #, python-brace-format
 msgid "{mode} completato: {src} → {dst}"
 msgstr "{mode} done: {src} → {dst}"
 
-#: clonaut/ui/transfers_tab.py:379
+#: clonaut/ui/transfers_tab.py:376
 #, python-brace-format
 msgid "{mode} in errore: {src} → {dst}"
 msgstr "{mode} failed: {src} → {dst}"
 
-#: clonaut/ui/transfers_tab.py:381
+#: clonaut/ui/transfers_tab.py:378
 msgid "Trasferimento"
 msgstr "Transfer"
 
-#: clonaut/ui/transfers_tab.py:385
+#: clonaut/ui/transfers_tab.py:382
 #, python-brace-format
 msgid "⚠ rcd non raggiungibile ({error})"
 msgstr "⚠ rcd unreachable ({error})"
 
-#: clonaut/ui/transfers_tab.py:394
+#: clonaut/ui/transfers_tab.py:391
 #, python-brace-format
 msgid "⇅ {speed}   ·   {active} job attivi   ·   falliti: {failed}"
 msgstr "⇅ {speed}   ·   {active} active jobs   ·   failed: {failed}"
 
-#: clonaut/ui/transfers_tab.py:457
+#: clonaut/ui/transfers_tab.py:454
 msgid "✓ Completato"
 msgstr "✓ Done"
 
-#: clonaut/ui/transfers_tab.py:459
+#: clonaut/ui/transfers_tab.py:456
 msgid "■ Annullato"
 msgstr "■ Cancelled"
 
-#: clonaut/ui/transfers_tab.py:461
+#: clonaut/ui/transfers_tab.py:458
 msgid "✕ Errore"
 msgstr "✕ Error"
 
-#: clonaut/ui/transfers_tab.py:463
+#: clonaut/ui/transfers_tab.py:460
 msgid "⇅ In corso"
 msgstr "⇅ Running"
 
-#: clonaut/ui/transfers_tab.py:466
+#: clonaut/ui/transfers_tab.py:463
 msgid "… Confronto file"
 msgstr "… Comparing files"
 
-#: clonaut/ui/transfers_tab.py:601
+#: clonaut/ui/transfers_tab.py:598
 #, python-brace-format
 msgid "⚠ programmazioni non salvate ({error})"
 msgstr "⚠ schedules not saved ({error})"
 
-#: clonaut/ui/transfers_tab.py:619
+#: clonaut/ui/transfers_tab.py:616
 #, python-brace-format
 msgid "⚠ programmazioni illeggibili ({error})"
 msgstr "⚠ schedules unreadable ({error})"
 
-#: clonaut/ui/transfers_tab.py:620
+#: clonaut/ui/transfers_tab.py:617
 #, python-brace-format
 msgid "⚠ programmazioni illeggibili: file conservato come {name}"
 msgstr "⚠ schedules unreadable: file kept as {name}"
 
-#: clonaut/ui/transfers_tab.py:626
+#: clonaut/ui/transfers_tab.py:623
 msgid ""
 "Programmazione: doppio clic per modificarla; avvio, modifica, pausa e "
 "rimozione dai pulsanti «⏰ Programmazione» o col tasto destro."
@@ -1114,74 +1130,74 @@ msgstr ""
 "Schedule: double-click to edit it; run now, edit, pause and remove with "
 "the «⏰ Schedule» buttons or right-click."
 
-#: clonaut/ui/transfers_tab.py:647
+#: clonaut/ui/transfers_tab.py:644
 msgid "… Avvio del giro"
 msgstr "… Starting the run"
 
-#: clonaut/ui/transfers_tab.py:652
+#: clonaut/ui/transfers_tab.py:649
 msgid "⏸ In pausa"
 msgstr "⏸ Paused"
 
-#: clonaut/ui/transfers_tab.py:654
+#: clonaut/ui/transfers_tab.py:651
 msgid "⏰ Primo avvio tra poco…"
 msgstr "⏰ First run shortly…"
 
-#: clonaut/ui/transfers_tab.py:657
+#: clonaut/ui/transfers_tab.py:654
 #, python-brace-format
 msgid "⏰ Prossimo giro tra {time}"
 msgstr "⏰ Next run in {time}"
 
-#: clonaut/ui/transfers_tab.py:660
+#: clonaut/ui/transfers_tab.py:657
 msgid "ultimo: ✓"
 msgstr "last: ✓"
 
-#: clonaut/ui/transfers_tab.py:662
+#: clonaut/ui/transfers_tab.py:659
 msgid "ultimo: ■ annullato"
 msgstr "last: ■ cancelled"
 
-#: clonaut/ui/transfers_tab.py:664
+#: clonaut/ui/transfers_tab.py:661
 #, python-brace-format
 msgid "ultimo: ✕ {error}"
 msgstr "last: ✕ {error}"
 
-#: clonaut/ui/transfers_tab.py:733 clonaut/ui/transfers_tab.py:468
+#: clonaut/ui/transfers_tab.py:730 clonaut/ui/transfers_tab.py:465
 msgid "… Preparazione"
 msgstr "… Preparing"
 
-#: clonaut/ui/transfers_tab.py:789
+#: clonaut/ui/transfers_tab.py:786
 #, python-brace-format
 msgid "Programmato {mode} completato: {src} → {dst}"
 msgstr "Scheduled {mode} done: {src} → {dst}"
 
-#: clonaut/ui/transfers_tab.py:790
+#: clonaut/ui/transfers_tab.py:787
 #, python-brace-format
 msgid "Programmato {mode} annullato: {src} → {dst}"
 msgstr "Scheduled {mode} cancelled: {src} → {dst}"
 
-#: clonaut/ui/transfers_tab.py:804
+#: clonaut/ui/transfers_tab.py:801
 #, python-brace-format
 msgid "giro perso: il job #{job} non risulta più nel demone rclone"
 msgstr "run lost: job #{job} is no longer in the rclone daemon"
 
-#: clonaut/ui/transfers_tab.py:813 clonaut/ui/transfers_tab.py:792
+#: clonaut/ui/transfers_tab.py:810 clonaut/ui/transfers_tab.py:789
 #, python-brace-format
 msgid "Programmato {mode} in errore: {src} → {dst}"
 msgstr "Scheduled {mode} failed: {src} → {dst}"
 
-#: clonaut/ui/transfers_tab.py:837
+#: clonaut/ui/transfers_tab.py:834
 msgid "📂 Apri cestino"
 msgstr "📂 Open trash"
 
-#: clonaut/ui/transfers_tab.py:884 clonaut/ui/transfers_tab.py:833
+#: clonaut/ui/transfers_tab.py:881 clonaut/ui/transfers_tab.py:830
 msgid "▶ Riattiva"
 msgstr "▶ Resume"
 
-#: clonaut/ui/transfers_tab.py:914
+#: clonaut/ui/transfers_tab.py:911
 msgid ""
 "Rimuovere il giro automatico? I file già sincronizzati restano dove sono."
 msgstr "Remove the automatic run? Files already synced stay where they are."
 
-#: clonaut/ui/transfers_tab.py:917
+#: clonaut/ui/transfers_tab.py:914
 msgid ""
 "Il giro in corso continua come trasferimento normale nella coda: da lì si "
 "può annullare."
@@ -1189,76 +1205,76 @@ msgstr ""
 "The run in progress goes on as a normal transfer in the queue, where it "
 "can be cancelled."
 
-#: clonaut/ui/transfers_tab.py:920
+#: clonaut/ui/transfers_tab.py:917
 msgid "Rimuovere la programmazione?"
 msgstr "Remove the schedule?"
 
-#: clonaut/ui/transfers_tab.py:969
+#: clonaut/ui/transfers_tab.py:976
 msgid "Seleziona un job nella coda per vedere i file su cui sta lavorando."
 msgstr "Select a job in the queue to see the files it is working on."
 
-#: clonaut/ui/transfers_tab.py:976
+#: clonaut/ui/transfers_tab.py:983
 msgid "Programmazione in attesa: i file compaiono qui durante un giro."
 msgstr "Schedule waiting: files show up here during a run."
 
-#: clonaut/ui/transfers_tab.py:979
+#: clonaut/ui/transfers_tab.py:986
 msgid "La prova a vuoto mostra solo il riepilogo finale, non i singoli file."
 msgstr "A dry run only shows the final summary, not the single files."
 
-#: clonaut/ui/transfers_tab.py:995
+#: clonaut/ui/transfers_tab.py:1002
 msgid "confronto…"
 msgstr "comparing…"
 
-#: clonaut/ui/transfers_tab.py:1002
+#: clonaut/ui/transfers_tab.py:1009
 msgid "In attesa dei primi dati da rclone…"
 msgstr "Waiting for the first data from rclone…"
 
-#: clonaut/ui/transfers_tab.py:1004
+#: clonaut/ui/transfers_tab.py:1011
 #, python-brace-format
 msgid "Copiati {done} di {total} file"
 msgstr "Copied {done} of {total} files"
 
-#: clonaut/ui/transfers_tab.py:1008
+#: clonaut/ui/transfers_tab.py:1015
 #, python-brace-format
 msgid "confrontati {checked} di {to_check}"
 msgstr "compared {checked} of {to_check}"
 
-#: clonaut/ui/transfers_tab.py:1012
+#: clonaut/ui/transfers_tab.py:1019
 #, python-brace-format
 msgid "eliminati {count}"
 msgstr "deleted {count}"
 
-#: clonaut/ui/transfers_tab.py:1014
+#: clonaut/ui/transfers_tab.py:1021
 #, python-brace-format
 msgid "errori {count}"
 msgstr "errors {count}"
 
-#: clonaut/ui/transfers_tab.py:1019
+#: clonaut/ui/transfers_tab.py:1026
 msgid "Job terminato."
 msgstr "Job finished."
 
-#: clonaut/ui/transfers_tab.py:1021
+#: clonaut/ui/transfers_tab.py:1028
 msgid "Job annullato."
 msgstr "Job cancelled."
 
-#: clonaut/ui/transfers_tab.py:1023
+#: clonaut/ui/transfers_tab.py:1030
 msgid "Job terminato con errori."
 msgstr "Job finished with errors."
 
-#: clonaut/ui/transfers_tab.py:1026
+#: clonaut/ui/transfers_tab.py:1033
 msgid "nessun file in lavorazione in questo istante"
 msgstr "no file being processed right now"
 
-#: clonaut/ui/transfers_tab.py:1039
+#: clonaut/ui/transfers_tab.py:1046
 msgid "Annullare il trasferimento?"
 msgstr "Cancel the transfer?"
 
-#: clonaut/ui/transfers_tab.py:1040
+#: clonaut/ui/transfers_tab.py:1047
 #, python-brace-format
 msgid "Annullare il job #{job}? I file già trasferiti restano dove sono."
 msgstr "Cancel job #{job}? Files already transferred stay where they are."
 
-#: clonaut/ui/transfers_tab.py:1049
+#: clonaut/ui/transfers_tab.py:1056
 msgid "Annullamento fallito"
 msgstr "Cancellation failed"
 
