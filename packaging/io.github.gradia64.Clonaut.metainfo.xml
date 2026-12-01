@@ -84,6 +84,14 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="0.5.3" date="2026-12-01">
+      <url type="details">https://github.com/gradia64/Clonaut/releases/tag/v0.5.3</url>
+      <description>
+        <p>New appearance setting: System, Light or Dark. System follows the
+        desktop's colour scheme and the choice applies at once. Checkboxes and
+        arrows stay visible in both themes.</p>
+      </description>
+    </release>
     <release version="0.5.2" date="2026-11-26">
       <url type="details">https://github.com/gradia64/Clonaut/releases/tag/v0.5.2</url>
       <description>

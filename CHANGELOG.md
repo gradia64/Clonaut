@@ -5,6 +5,8 @@ All notable changes to Clonaut are listed here. Versions follow
 
 ## [Unreleased]
 
+## [0.5.3] — 2026-12-01
+
 ### Added
 - **Appearance setting**: *Settings → Appearance* offers System, Light and
   Dark. *System* (the default) follows the desktop's colour scheme, also
@@ -278,7 +280,8 @@ First public release.
 First packaged version (as "GUI rclone"), never published on its own: its
 code is in the 0.3.0 commit.
 
-[Unreleased]: https://github.com/gradia64/Clonaut/compare/v0.5.2...HEAD
+[Unreleased]: https://github.com/gradia64/Clonaut/compare/v0.5.3...HEAD
+[0.5.3]: https://github.com/gradia64/Clonaut/releases/tag/v0.5.3
 [0.5.2]: https://github.com/gradia64/Clonaut/releases/tag/v0.5.2
 [0.5.1]: https://github.com/gradia64/Clonaut/releases/tag/v0.5.1
 [0.5.0]: https://github.com/gradia64/Clonaut/releases/tag/v0.5.0

@@ -1,3 +1,14 @@
+clonaut (0.5.3) unstable; urgency=medium
+
+  * Appearance setting: System, Light or Dark. System follows the desktop's
+    colour scheme, also while Clonaut is open; the choice applies at once.
+  * Fix: checkboxes, spin box arrows and drop-down arrows stay visible
+    (the spin box arrows were missing).
+  * Fix: menus and dialogs no longer mix a dark system palette with the
+    app's light colours.
+
+ -- @MAINTAINER@  Tue, 01 Dec 2026 15:43:55 +0100
+
 clonaut (0.5.2) unstable; urgency=medium
 
   * Update check: once a day Clonaut asks GitHub for the latest release (one
